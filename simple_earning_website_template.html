@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earn Money Online</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #f4f4f4; }
+    header { background: #333; color: #fff; padding: 15px; text-align: center; }
+    .container { padding: 20px; }
+    .card { background: #fff; padding: 20px; margin: 10px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    button { padding: 10px 20px; background: green; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Earn Money by Watching Ads</h1>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Watch Ads</h2>
+    <p>Click below to watch ads and earn coins.</p>
+    <button onclick="earnCoins()">Watch Ad</button>
+  </div>
+
+  <div class="card">
+    <h2>Your Balance</h2>
+    <p id="balance">0 Coins</p>
+  </div>
+</div>
+
+<script>
+  let coins = 0;
+
+  function earnCoins() {
+    coins += 10;
+    document.getElementById('balance').innerText = coins + ' Coins';
+    alert('You earned 10 coins!');
+  }
+</script>
+
+</body>
+</html>
