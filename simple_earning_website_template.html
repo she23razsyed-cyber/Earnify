@@ -40,6 +40,34 @@
     alert('You earned 10 coins!');
   }
 </alert("Withdrawal request received, paise process ho rahe hain");>
+  <script>
+// Example withdrawal function
+function withdraw(amount, userAccount) {
+    // Simulate API call to JazzCash (replace with real endpoint)
+    fetch("https://example-jazzcash-api.com/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: amount, account: userAccount })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data); // Browser console me real response dikhayega
+
+        // Dynamic message
+        if(data.status === "success"){
+            alert("Withdrawal successful! Paise aapke JazzCash account me aa gaye.");
+        } else if(data.status === "pending"){
+            alert("Withdrawal request received, processing…");
+        } else {
+            alert("Withdrawal failed. Try again later.");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("Request failed. Check connection or API keys.");
+    });
+}
+</script>
 
 </body>
 </html>
